@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ed">
+
+<title>Happy Birthday Sanket ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff6f91;
+    --deep-pink: #e84a78;
+    --text: #542b45;
+    --light-pink: #fff0f5;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100dvh;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #ffe0e9, #f9d5e5, #fff0f5);
+    overflow: hidden;
+}
+
+/* ALL SCREENS */
+
+.screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+
+    padding:
+        clamp(15px, 4vw, 40px)
+        clamp(14px, 5vw, 45px)
+        calc(100px + env(safe-area-inset-bottom));
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 0.45s ease;
+}
+
+.content {
+    width: 100%;
+    max-width: 680px;
+    margin: auto;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TEXT */
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 7vw, 76px);
+    line-height: 1.2;
+    color: var(--deep-pink);
+    margin-bottom: 18px;
+    overflow-wrap: break-word;
+}
+
+h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: 1.25;
+    color: var(--deep-pink);
+    margin-bottom: 18px;
+}
+
+p {
+    font-size: clamp(13px, 1.7vw, 15px);
+    line-height: 1.9;
+    margin-bottom: 15px;
+    overflow-wrap: break-word;
+}
+
+.small {
+    font-size: 12px;
+    color: #956b7d;
+}
+
+.emoji {
+    font-size: clamp(48px, 9vw, 75px);
+    margin-bottom: 18px;
+}
+
+/* BUTTONS */
+
+.btn {
+    border: none;
+    padding: 13px 24px;
+    min-height: 46px;
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, #ff6f91, #e84a78);
+    color: white;
+
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+
+    cursor: pointer;
+    box-shadow: 0 5px 15px #e84a7840;
+
+    transition: transform 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* SCREEN 1 */
+
+.welcome-card {
+    background: #ffffffd4;
+    border: 1px solid white;
+    padding: clamp(25px, 6vw, 50px) clamp(18px, 5vw, 40px);
+    border-radius: 28px;
+    box-shadow: 0 15px 40px #b65d7b20;
+}
+
+.welcome-card p {
+    max-width: 470px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* SCREEN 2 */
+
+.envelope {
+    width: min(230px, 70vw);
+    height: 155px;
+    background: #ff8eaa;
+
+    margin: 30px auto;
+    position: relative;
+
+    border-radius: 8px;
+    cursor: pointer;
+
+    box-shadow: 0 12px 25px #d45a7b40;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    border-left: min(115px, 35vw) solid transparent;
+    border-right: min(115px, 35vw) solid transparent;
+    border-top: 90px solid #ffb0c2;
+
+    transform-origin: top;
+    transition: 0.5s;
+    z-index: 2;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "❤️";
+    font-size: 35px;
+    position: absolute;
+    top: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.letter-popup {
+    display: none;
+    background: white;
+
+    padding: clamp(18px, 4vw, 28px);
+    border-radius: 20px;
+
+    width: 100%;
+    max-width: 430px;
+
+    margin: 15px auto;
+
+    box-shadow: 0 10px 30px #b65d7b25;
+    animation: fadeIn 0.4s ease;
+}
+
+.letter-popup.show {
+    display: block;
+}
+
+/* SCREEN 3 */
+
+.cake {
+    font-size: clamp(75px, 15vw, 115px);
+    margin: 20px 0;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* SCREEN 4 */
+
+.memory-card {
+    background: #ffffffd4;
+    padding: clamp(18px, 4vw, 30px);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px #b65d7b20;
+}
+
+.photo-frame {
+    width: min(280px, 75vw);
+    height: min(280px, 75vw);
+
+    margin: 18px auto;
+
+    border: 7px solid white;
+    border-radius: 20px;
+    overflow: hidden;
+
+    box-shadow: 0 8px 20px #b65d7b30;
+    background: #ffe0e9;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* SCREEN 5 */
+
+.letter-box {
+    background: #ffffffeb;
+    padding: clamp(20px, 5vw, 38px);
+    border-radius: 25px;
+    text-align: left;
+
+    box-shadow: 0 10px 30px #b65d7b20;
+}
+
+.letter-box h2 {
+    text-align: center;
+}
+
+.letter-text {
+    white-space: pre-line;
+    line-height: 2;
+    font-size: clamp(13px, 1.8vw, 15px);
+    overflow-wrap: break-word;
+}
+
+/* SCREEN 6 */
+
+.gift {
+    font-size: clamp(75px, 15vw, 110px);
+    cursor: pointer;
+    display: inline-block;
+    animation: bounce 1.5s infinite;
+}
+
+.gift-message {
+    display: none;
+    background: white;
+    border-radius: 20px;
+    padding: clamp(18px, 4vw, 30px);
+    margin-top: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.gift-message.show {
+    display: block;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    min-height: 78px;
+
+    padding:
+        12px
+        max(16px, env(safe-area-inset-right))
+        calc(12px + env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+
+    background: #fffafcf2;
+    backdrop-filter: blur(12px);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(8px, 3vw, 20px);
+
+    z-index: 100;
+    border-top: 1px solid white;
+}
+
+.navigation button {
+    min-width: clamp(85px, 15vw, 115px);
+}
+
+.page-count {
+    font-size: 12px;
+    color: #956b7d;
+    min-width: 42px;
+    text-align: center;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 6s linear forwards;
+    z-index: 0;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+    }
+
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 9px;
+    height: 12px;
+    z-index: 200;
+    animation: fall 3s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .screen {
+        padding: 18px 15px calc(95px + env(safe-area-inset-bottom));
+    }
+
+    .welcome-card {
+        border-radius: 23px;
+    }
+
+    .navigation {
+        min-height: 72px;
+        gap: 8px;
+    }
+
+    .navigation button {
+        min-width: 90px;
+        padding: 11px 14px;
+        font-size: 12px;
+    }
+
+    .page-count {
+        font-size: 11px;
+    }
+
+    .letter-box {
+        border-radius: 20px;
+    }
+}
+
+/* TABLET */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+
+    .content {
+        max-width: 700px;
+    }
+
+    .photo-frame {
+        width: 300px;
+        height: 300px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}
+
+/* LARGE DESKTOP */
+
+@media (min-width: 1200px) {
+
+    .content {
+        max-width: 720px;
+    }
+
+    .welcome-card {
+        padding: 55px;
+    }
+}
+
+/* LANDSCAPE MOBILE */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .screen {
+        align-items: flex-start;
+        padding-top: 20px;
+        padding-bottom: 95px;
+    }
+
+    .emoji {
+        font-size: 38px;
+        margin-bottom: 8px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .cake {
+        font-size: 65px;
+        margin: 8px 0;
+    }
+
+    .photo-frame {
+        width: 160px;
+        height: 160px;
+    }
+
+    .envelope {
+        margin: 15px auto;
+    }
+
+    .welcome-card {
+        padding: 20px;
+    }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+
+<section class="screen active" id="screen1">
+
+    <div class="content welcome-card">
+
+        <div class="emoji">🎀</div>
+
+        <p class="small">A little surprise, made only for you...</p>
+
+        <h1>Happy Birthday Sanket! ❤️</h1>
+
+        <p>
+            Finally, tumhara special day aa hi gaya,
+            Bacchuu! 🥹
+        </p>
+
+        <p>
+            Aur obviously, tumhare liye kuch special
+            toh banta hai.
+        </p>
+
+        <p>
+            So get ready, because someone has put a little
+            effort into making your birthday more memorable. 💗
+        </p>
+
+        <button class="btn" onclick="nextScreen()">
+            Open Your Surprise 💌
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+
+<section class="screen" id="screen2">
+
+    <div class="content">
+
+        <div class="emoji">💌</div>
+
+        <h2>Something for You, Bacchuu!</h2>
+
+        <p>
+            Sanket, ek little letter hai tumhare liye.
+            But usse read karne ke liye pehle envelope open karo!
+        </p>
+
+        <div class="envelope"
+             id="envelope"
+             onclick="openLetter()">
+        </div>
+
+        <div class="letter-popup" id="letterPopup">
+
+            <h2>Hey Bacchuu! ❤️</h2>
+
+            <p>
+                Pata hai Sanket, tum mere liye kitne special ho?
+                Maybe main har baar express nahi kar paati,
+                but you genuinely mean a lot to me.
+            </p>
+
+            <p>
+                Tumhari silly baatein, random conversations
+                aur mujhe irritate karna... sab kuch special hai. 😂
+            </p>
+
+            <p>
+                And yes, you're stuck with my bakbak! 💗
+            </p>
+
+            <button class="btn" onclick="closeLetter()">
+                Close 💗
+            </button>
+
+        </div>
+
+        <p class="small">
+            Tap the envelope to open your letter.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SCREEN 3 -->
+
+<section class="screen" id="screen3">
+
+    <div class="content">
+
+        <div class="emoji">🎉</div>
+
+        <h2>It's Cake Time, Sanket!</h2>
+
+        <div class="cake">🎂</div>
+
+        <p>
+            Make a wish, Bacchuu! ✨
+        </p>
+
+        <p>
+            I hope tumhari life mein lots of happiness,
+            success and beautiful moments aayein.
+        </p>
+
+        <p>
+            May all your dreams come true.
+            You deserve all the good things in life! ❤️
+        </p>
+
+        <button class="btn" onclick="celebrate()">
+            Celebrate! 🎊
+        </button>
+
+        <p class="small" id="celebrateText"></p>
+
+    </div>
+
+</section>
+
+
+<!-- SCREEN 4 -->
+
+<section class="screen" id="screen4">
+
+    <div class="content memory-card">
+
+        <div class="emoji">📸</div>
+
+        <h2>Our Little Memories</h2>
+
+        <p>
+            Sanket, kuch moments hote hain jo simply special
+            ban jaate hain. And I'm glad ki unmein tum ho,
+            Bacchuu. ❤️
+        </p>
+
+        <div class="photo-frame">
+
+            <img src="photo.png"
+                 alt="Our special memory"
+                 loading="lazy">
+
+        </div>
+
+        <p class="small">
+            One picture, so many memories. ❤️
+        </p>
+
+        <button class="btn" onclick="showPhotoMessage()">
+            A Little Message 💌
+        </button>
+
+        <div class="letter-popup" id="photoMessage">
+
+            <p>
+                This picture is just a small reminder of a
+                beautiful memory. I hope we create many more
+                happy memories together, Bacchuu! 🥹❤️
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SCREEN 5 -->
+
+<section class="screen" id="screen5">
+
+    <div class="content letter-box">
+
+        <h2>A Little Heartfelt Note 💗</h2>
+
+        <div class="letter-text" id="letterText"></div>
+
+    </div>
+
+</section>
+
+
+<!-- SCREEN 6 -->
+
+<section class="screen" id="screen6">
+
+    <div class="content">
+
+        <div class="emoji">🎁</div>
+
+        <h1>For My Bacchuu!</h1>
+
+        <p>
+            Sanket, this little surprise is just for you.
+            I hope tumhe ye pasand aaye!
+        </p>
+
+        <div class="gift" onclick="openGift()">🎁</div>
+
+        <p class="small">
+            Tap the gift to reveal your last surprise.
+        </p>
+
+        <div class="gift-message" id="giftMessage">
+
+            <h2>Happy Birthday, Bacchuu! ❤️</h2>
+
+            <p>
+                No matter how busy life gets,
+                I hope you never stop smiling and chasing your dreams.
+            </p>
+
+            <p>
+                Keep being the same crazy, funny and special
+                Sanket that I know. 😂💗
+            </p>
+
+            <p>
+                I hope this year brings you new opportunities,
+                lots of success, good health and unlimited happiness.
+            </p>
+
+            <h2>Love You, Bacchuu! 🥹❤️</h2>
+
+            <p>Made with lots of love and effort. 💗</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NAVIGATION -->
+
+<div class="navigation" id="navigation">
+
+    <button class="btn"
+            id="backBtn"
+            onclick="prevScreen()">
+        ← Back
+    </button>
+
+    <span class="page-count" id="pageCount">
+        2 / 6
+    </span>
+
+    <button class="btn"
+            id="nextBtn"
+            onclick="nextScreen()">
+        Next →
+    </button>
+
+</div>
+
+
+<script>
+
+// SCREEN NAVIGATION
+
+let currentScreen = 1;
+const totalScreens = 6;
+
+const navigation = document.getElementById("navigation");
+
+function showScreen(number) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+        screen.scrollTop = 0;
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+
+    currentScreen = number;
+
+    navigation.style.display = number === 1 ? "none" : "flex";
+
+    document.getElementById("backBtn").hidden = number === 1;
+
+    document.getElementById("nextBtn").hidden =
+        number === totalScreens;
+
+    document.getElementById("pageCount").textContent =
+        number + " / " + totalScreens;
+
+    if (number === 5) {
+        showFullLetter();
+    }
+
+    if (number === 6) {
+        confetti();
+    }
+
+}
+
+function nextScreen() {
+
+    if (currentScreen < totalScreens) {
+        showScreen(currentScreen + 1);
+    }
+
+}
+
+function prevScreen() {
+
+    if (currentScreen > 1) {
+        showScreen(currentScreen - 1);
+    }
+
+}
+
+
+// ENVELOPE
+
+function openLetter() {
+
+    document.getElementById("envelope").classList.add("open");
+
+    document.getElementById("letterPopup").classList.add("show");
+
+}
+
+function closeLetter() {
+
+    document.getElementById("letterPopup").classList.remove("show");
+
+}
+
+
+// CAKE CELEBRATION
+
+function celebrate() {
+
+    confetti();
+
+    document.getElementById("celebrateText").textContent =
+        "Yayyyy! Happy Birthday once again, Bacchuu! 🥳❤️";
+
+}
+
+
+// PHOTO MESSAGE
+
+function showPhotoMessage() {
+
+    document.getElementById("photoMessage").classList.toggle("show");
+
+}
+
+
+// PERSONAL LETTER
+
+const message = `Hey Sanket, My Bacchuu! ❤️
+
+First of all, HAPPY BIRTHDAYYYY! 🥳💗
+
+Finally, mere Bacchuu ka birthday aa gaya!
+I hope aaj ka din tumhare liye utna hi special ho
+jitne tum mere liye ho.
+
+Pata hai Sanket, sometimes I wonder ki
+tum itne annoying hoke bhi itne special kaise ho? 😂
+
+Tumhari random baatein, silly jokes,
+mujhe irritate karna, chhoti-chhoti fights
+aur phir normal ho jaana...
+honestly, I love these little things.
+
+Maybe main har baar words mein express nahi kar paati,
+but I really appreciate you and your presence in my life.
+
+Bacchuu, I genuinely wish ki tum apni life mein
+woh sab achieve karo jo tumne dream kiya hai.
+
+I hope tumhe lots of happiness, success,
+good health and endless reasons to smile milein.
+
+Kabhi apne aap par doubt mat karna.
+You are capable of doing so many amazing things.
+Bas apne dreams ke liye work karte rehna.
+
+And haan, hum dono ke beech chahe kitni bhi
+random arguments ya silly fights ho,
+I hope we always keep understanding each other.
+
+I want us to make more memories,
+have more random conversations,
+laugh at stupid jokes and enjoy all those little moments.
+
+I don't know future mein kya hoga,
+but I really hope hum aise hi ek dusre ko
+support karte rahein and grow together.
+
+And lastly...
+
+Happy Birthday once again, Sanket! ❤️
+
+Keep smiling, Bacchuu.
+Take care of yourself, khush rehna
+aur mujhe tang karna kabhi band mat karna! 😂
+
+You're genuinely special to me.
+
+With lots of love,
+Your Favourite Person 💗`;
+
+
+function showFullLetter() {
+
+    const letter = document.getElementById("letterText");
+
+    if (letter.dataset.loaded === "true") return;
+
+    letter.textContent = message;
+
+    letter.dataset.loaded = "true";
+
+}
+
+
+// FINAL GIFT
+
+function openGift() {
+
+    document.getElementById("giftMessage").classList.add("show");
+
+    confetti();
+
+}
+
+
+// CONFETTI
+
+function confetti() {
+
+    const symbols = ["🎉", "💗", "✨", "🎊", "❤️"];
+
+    for (let i = 0; i < 45; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.fontSize = (12 + Math.random() * 15) + "px";
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 5000);
+
+    }
+
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent = ["❤️", "💕", "💗", "💖"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+
+}
+
+setInterval(createHeart, 900);
+
+
+// KEYBOARD NAVIGATION
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "ArrowRight") {
+        nextScreen();
+    }
+
+    if (event.key === "ArrowLeft") {
+        prevScreen();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
